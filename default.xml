@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <remote name="gitlab"
+          fetch="https://gitlab.com/" />
+
+  <remote name="klee"
+          fetch="https://github.com/"
+          revision="klee-ui-v1.0" />
+
+  <!-- General Repos -->
+  <project path="art" name="KleeUI/android_art" remote="klee" />
+  <project path="bootable/recovery" name="KleeUI/android_bootable_recovery" remote="klee" />
+  <project path="bootable/deprecated-ota" name="KleeUI/android_bootable_deprecated-ota" remote="klee" />
+  <project path="bionic" name="KleeUI/android_bionic" groups="pdk" remote="klee" />
+
+  <!-- Build Repos -->
+  <project path="build/make" name="KleeUI/android_build" groups="pdk,sysui-studio" remote="klee" >
+    <copyfile src="core/root.mk" dest="Makefile" />
+    <linkfile src="CleanSpec.mk" dest="build/CleanSpec.mk" />
+    <linkfile src="buildspec.mk.default" dest="build/buildspec.mk.default" />
+    <linkfile src="core" dest="build/core" />
+    <linkfile src="envsetup.sh" dest="build/envsetup.sh" />
+    <linkfile src="target" dest="build/target" />
+    <linkfile src="tools" dest="build/tools" />
+  </project>
+
+  <project path="build/soong" name="KleeUI/android_build_soong" groups="pdk,tradefed" remote="klee" >
+    <linkfile src="root.bp" dest="Android.bp" />
+    <linkfile src="bootstrap.bash" dest="bootstrap.bash" />
+  </project>
+
+  <!-- External Repos -->
+  <project path="external/dtc" name="KleeUI/android_external_dtc" remote="klee" />
+  <project path="external/libnl" name="KleeUI/android_external_libnl" remote="klee" />
+  <project path="external/gptfdisk" name="KleeUI/android_external_gptfdisk" remote="klee" />
+  <project path="external/mksh" name="KleeUI/android_external_mksh" remote="klee" />
+  <project path="external/e2fsprogs" name="KleeUI/android_external_e2fsprogs" remote="klee" />
+  <project path="external/tinycompress" name="KleeUI/android_external_tinycompress" remote="klee" />
+  <project path="external/wpa_supplicant_8" name="KleeUI/android_external_wpa_supplicant_8" remote="klee" />
+  <project path="external/zstd" name="KleeUI/android_external_zstd" groups="pdk" remote="klee" />
+
+  <!-- Frameworks Repos -->
+  <project path="frameworks/av" name="KleeUI/android_frameworks_av" remote="klee" />
+  <project path="frameworks/base" name="KleeUI/android_frameworks_base" remote="klee" />
+  <project path="frameworks/native" name="KleeUI/android_frameworks_native" remote="klee" />
+
+  <!-- Packages Repos -->
+  <project path="packages/apps/Settings" name="KleeUI/android_packages_apps_Settings" remote="klee" />
+
+  <!-- Vendor Repos -->
+  <project path="vendor/klee" name="KleeUI/android_vendor_klee" remote="klee" />
+
+  <!-- System Repos -->
+  <project path="system/core" name="KleeUI/android_system_core" groups="pdk" remote="klee" />
+  <project path="system/bpf" name="KleeUI/android_system_bpf" groups="pdk" remote="klee" />
+  <project path="system/libhidl" name="KleeUI/android_system_libhidl" remote="klee" />
+  <project path="system/security" name="KleeUI/android_system_security" remote="klee" />
+  <project path="system/sepolicy" name="KleeUI/android_system_sepolicy" groups="pdk" remote="klee" />
+  <project path="system/update_engine" name="KleeUI/android_system_update_engine" remote="klee" />
+  <project path="system/vold" name="KleeUI/android_system_vold" remote="klee" />
+  <project path="system/libziparchive" name="KleeUI/android_system_libziparchive" remote="klee" />
+  <project path="system/extras" name="KleeUI/android_system_extras" remote="klee" />
+</manifest>
